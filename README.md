@@ -16,6 +16,7 @@ Click tracking counts validation failures, repeated clicks, and rage clicks. Tha
 | --- | --- |
 | `gravityforms-form-tracker.js` | Raw JavaScript for GitHub, CDN, or custom hosting. Do not wrap this file in another `<script>` tag when loading by URL. |
 | `gravityforms-form-tracker.gtm.html` | GTM Custom HTML paste-ready version. Includes the `<script>` wrapper. |
+| `gravityforms-gtm-container.json` | GTM container import file: the listener, three Custom Event triggers, GA4 `generate_lead`, `form_failed` and `form_abandon` tags, a Google Ads lead conversion with Enhanced Conversions, and the variables they use. |
 
 ## Events
 
@@ -185,7 +186,18 @@ Gravity Forms notes:
 - On postback (non-AJAX) multi-page forms each page is a new page load, so `ec_time_on_form_s` counts from the start of the current page.
 - Turn it off with `trackAbandon: false`.
 
-## Quick start in GTM
+## Import the ready-made container
+
+1. In GTM, go to **Admin > Import Container** and choose `gravityforms-gtm-container.json`.
+2. Pick your workspace, then **Merge** and **Rename conflicting tags, triggers and variables**. Never choose Overwrite on a workspace you use.
+3. Check the summary shows 0 Modified and 0 Deleted, then confirm.
+4. Replace the placeholders in `Const - GA4 Measurement ID`, `Const - Google Ads Conversion ID` and `Const - Google Ads Lead Label`.
+5. If the container already has a Google Analytics or Google Ads tag for the same stream or account, delete the imported `Google Analytics - GA4 stream` or `Google Ads - Account` tag.
+6. Turn on user-provided data in your Google tag settings, then Preview and test as below.
+
+Everything lands in the folder **Gravity Forms Form Listener (iyrexmedia.com)**. No GA4 tag sends contact data.
+
+## Quick start in GTM (by hand)
 
 1. Open Google Tag Manager.
 2. Create a new **Custom HTML** tag.

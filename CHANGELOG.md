@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-12
+
+- Added `gravityforms-gtm-container.json`, a GTM import file for v3.5.0 (listener unchanged).
+
 ## 3.5.0 (2026-11-26)
 
 Privacy and data minimisation (the v3.4.0 changes) plus form abandonment, in one release. Every change is a config option: `payload: 'full'`, `failedPayload: 'full'`, `piiMode: 'plain'` and `trackAbandon: false` reproduce the v3.3.0 payload apart from the fixes marked *.
