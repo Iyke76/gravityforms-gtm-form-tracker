@@ -413,7 +413,7 @@ Optional SHA-256 hashing requires a secure context, usually HTTPS.
 - Bot or spam submissions that pass Gravity Forms validation can still count as success.
 - Phone normalization is best-effort. Raw values remain in `ec_raw_fields` when PII consent allows them.
 - Multi-form pages are scoped by Gravity Forms form ID where available, with a one-form generic wrapper fallback.
-- Contact fields are matched by the Gravity Forms field type (Name, Address, Email, Phone) and then by the field label or placeholder. A text field with no label and no recognisable value is still treated as part of the name, so give every field a label.
+- Contact fields are matched by the Gravity Forms field type (Name, Address, Email, Phone) and then by the field label. Contact fields: a text field whose label doesn't look like a name (Roof Type, Project Location) is kept out of `ec_name`. A text field with no label is still treated as part of the name, so give every field a label.
 - When an AJAX form re-renders with server-side validation errors, no `gf_form_failed` is pushed (unchanged from v3.3.0). Abandonment still records the `after_error` stage.
 
 ## Suggested GTM triggers
@@ -450,7 +450,7 @@ Event name equals ec_tracker_initialized
 
 ## Version
 
-Current version: `3.5.1`
+Current version: `3.5.2`
 
 ## License
 

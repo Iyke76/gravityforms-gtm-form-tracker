@@ -1,5 +1,10 @@
 # Changelog
 
+## 3.5.2 (2026-12-16)
+
+- \* A text field whose label doesn't look like a name (for example Roof Type or Project Location) is no longer joined into `ec_name`. Name-like labels (Name, First, Last, Homeowner, Applicant, Contact Person) still are. Email, phone and zip are still found by value first, and fields with no label behave exactly as before.
+- `gravityforms-gtm-container.json` updated to 3.5.2.
+
 ## 3.5.1 (2026-12-16)
 
 - \* Fields are now matched by the Gravity Forms field type and label. Field names like `input_3` carry no meaning, so before this every unrecognised text field was treated as part of the name: a text field labelled Address was added to `ec_name`, and the native Address field put the street, address line 2 and city there too. Address parts now go to `ec_street`, `ec_city`, `ec_region`, `ec_postal_code` and `ec_country`; location, project and similar fields stay out of the name. Name fields, unlabelled fields and every other key behave exactly as in 3.5.0.
